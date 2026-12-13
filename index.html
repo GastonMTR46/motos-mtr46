@@ -13,7 +13,8 @@
       --panel: #191a1e;
       --text: #f5f4f1;
       --muted: #aaa9a5;
-      --accent: #ff6b35;
+      --accent: #f12d45;
+      --highlight: #ffe239;
       --line: #303136;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -25,30 +26,32 @@
     header { border-bottom: 1px solid var(--line); }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 850; letter-spacing: .04em; }
-    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--accent); color: #141414; font-weight: 950; }
+    .brand-mark { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #000; }
     .nav-link { color: var(--muted); text-decoration: none; font-size: .94rem; }
-    .nav-link:hover, .text-link:hover { color: var(--accent); }
+    .nav-link:hover, .text-link:hover { color: var(--highlight); }
     .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; padding-block: 82px 88px; }
     .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 800; }
     h1 { max-width: 700px; margin: 14px 0 18px; font-size: clamp(2.7rem, 6vw, 5.4rem); line-height: .99; letter-spacing: -.055em; }
-    h1 span { color: var(--accent); }
+    h1 span { color: var(--highlight); }
     .intro { max-width: 560px; color: var(--muted); font-size: 1.13rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-weight: 750; transition: transform .15s ease, background .15s ease; }
     .button:hover { transform: translateY(-2px); }
-    .button-primary { border-color: var(--accent); background: var(--accent); color: #171310; }
+    .button-primary { border-color: var(--accent); background: var(--accent); color: #fff; }
     .button-secondary { background: transparent; }
-    .visual { min-height: 330px; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(ellipse at 70% 40%, #343032 0, #1a191b 50%, #151619 100%); }
-    .visual::before, .visual::after { content: ""; position: absolute; width: 220px; height: 220px; border: 1px solid #ffffff12; border-radius: 50%; }
-    .visual::after { width: 300px; height: 300px; }
-    .visual svg { width: min(85%, 360px); height: auto; z-index: 1; }
+    .visual { height: 350px; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: #191a1e; }
+    .visual img { width: 100%; height: 100%; display: block; object-fit: cover; }
     section { padding-block: 68px; border-top: 1px solid var(--line); }
     .section-heading { max-width: 680px; margin-bottom: 30px; }
     h2 { margin: 8px 0 10px; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
     .section-heading p, .contact-copy { color: var(--muted); }
     .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .service { min-height: 96px; display: flex; align-items: center; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-weight: 700; }
-    .service-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 9px; background: #ff6b351a; color: var(--accent); font-size: 1.05rem; }
+    .service-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 9px; background: #f12d4526; color: var(--highlight); font-size: 1.05rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .gallery img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover; }
+    .gallery figcaption { padding: 12px 14px; color: var(--muted); font-size: .92rem; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .contact-card { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
     .contact-card h3 { margin: 0 0 6px; font-size: 1rem; }
@@ -58,15 +61,17 @@
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 58px; }
-      .visual { min-height: 240px; }
+      .visual { height: 300px; }
       .services { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 520px) {
       .wrap { width: min(100% - 28px, 1120px); }
       .nav { min-height: 66px; }
       .nav-link { font-size: .84rem; }
-      .services, .contact-grid { grid-template-columns: 1fr; }
+      .services, .contact-grid, .gallery { grid-template-columns: 1fr; }
       .service { min-height: 76px; }
+      .visual { height: 250px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
@@ -74,7 +79,7 @@
 <body>
   <header>
     <nav class="wrap nav" aria-label="Navegación principal">
-      <a class="brand" href="#inicio" aria-label="Motos MTR46, inicio"><span class="brand-mark" aria-hidden="true">46</span><span>MOTOS MTR46</span></a>
+      <a class="brand" href="#inicio" aria-label="Motos MTR46, inicio"><img class="brand-mark" src="assets/mtr46-logo.jpg" alt=""><span>MOTOS MTR46</span></a>
       <a class="nav-link" href="#servicios">Servicios</a>
       <a class="nav-link" href="#contacto">Contacto</a>
     </nav>
@@ -83,24 +88,15 @@
   <main>
     <section class="wrap hero" id="inicio" style="border:0">
       <div>
-        <p class="eyebrow">Taller de motos · Mar del Plata</p>
+        <p class="eyebrow">Reparaciones mecánicas y mantenimiento</p>
         <h1>Tu moto, en buenas <span>manos.</span></h1>
-        <p class="intro">Servicio general y trabajos de mecánica para motos en barrio Las Heras. Consultanos para coordinar una revisión.</p>
+        <p class="intro">Servicio general y trabajos de mecánica para motos en barrio Las Heras, Mar del Plata. Consultanos para coordinar una revisión.</p>
         <div class="actions">
           <a class="button button-primary" href="https://wa.me/5492235998941" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
           <a class="button button-secondary" href="#servicios">Ver servicios</a>
         </div>
       </div>
-      <div class="visual" aria-hidden="true">
-        <svg viewBox="0 0 440 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="105" cy="178" r="47" stroke="#F5F4F1" stroke-width="8"/>
-          <circle cx="337" cy="178" r="47" stroke="#F5F4F1" stroke-width="8"/>
-          <circle cx="105" cy="178" r="8" fill="#FF6B35"/><circle cx="337" cy="178" r="8" fill="#FF6B35"/>
-          <path d="M105 178l55-70 49 70h-104l44-48h72l54 48 62-2-36-54h-57l-22-25h-45" stroke="#FF6B35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M151 108h45M249 94h35M270 124l30-8M211 178l-16 30M321 178h16" stroke="#F5F4F1" stroke-width="8" stroke-linecap="round"/>
-          <path d="M180 94h34l18 13h-63z" fill="#FF6B35"/>
-        </svg>
-      </div>
+      <div class="visual"><img src="assets/workshop.jpg" alt="Motocicleta en reparación en el taller MTR46" fetchpriority="high"></div>
     </section>
 
     <section id="servicios">
@@ -113,13 +109,29 @@
         <div class="services">
           <div class="service"><span class="service-icon" aria-hidden="true">01</span>Servicio general</div>
           <div class="service"><span class="service-icon" aria-hidden="true">02</span>Electricidad</div>
-          <div class="service"><span class="service-icon" aria-hidden="true">03</span>Cambio de transmisión</div>
-          <div class="service"><span class="service-icon" aria-hidden="true">04</span>Cambio de aceite</div>
-          <div class="service"><span class="service-icon" aria-hidden="true">05</span>Suspensión</div>
-          <div class="service"><span class="service-icon" aria-hidden="true">06</span>Limpieza de carburador</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">03</span>Carburación y limpieza de carburador</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">04</span>Cambio de transmisión</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">05</span>Cambio de aceite</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">06</span>Suspensión</div>
           <div class="service"><span class="service-icon" aria-hidden="true">07</span>Regulación de válvulas</div>
-          <div class="service"><span class="service-icon" aria-hidden="true">08</span>Rectificaciones</div>
-          <div class="service"><span class="service-icon" aria-hidden="true">09</span>Cambio de caja de cambios</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">08</span>Afinación</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">09</span>Rectificaciones</div>
+          <div class="service"><span class="service-icon" aria-hidden="true">10</span>Cambio de caja de cambios</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trabajos">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">MTR46 en el taller</p>
+          <h2>Algunos trabajos</h2>
+          <p>Reparación y mantenimiento de motos.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="assets/engine-repair.jpg" alt="Detalle de trabajo mecánico en un motor" loading="lazy"><figcaption>Trabajo de motor</figcaption></figure>
+          <figure><img src="assets/mechanical-repair.jpg" alt="Revisión de componentes mecánicos de una moto" loading="lazy"><figcaption>Reparaciones mecánicas</figcaption></figure>
+          <figure><img src="assets/workshop.jpg" alt="Moto en el espacio de trabajo del taller" loading="lazy"><figcaption>Motos MTR46</figcaption></figure>
         </div>
       </div>
     </section>
@@ -152,6 +164,6 @@
     </section>
   </main>
 
-  <footer><div class="wrap"><span>© <span id="year">2026</span> Motos MTR46</span><span>Taller de motos · Mar del Plata</span></div></footer>
+  <footer><div class="wrap"><span>© 2026 Motos MTR46</span><span>Taller de motos · Mar del Plata</span></div></footer>
 </body>
 </html>
